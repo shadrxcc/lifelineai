@@ -1,6 +1,24 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Tailwind v3 compatibility: v4 changed these preflight defaults */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 * {
   font-family: "Open Sans", sans-serif;
@@ -46,7 +64,7 @@ html body {
   .input-group input,
   .input-group select,
   .input-group textarea {
-    @apply text-[#434343] w-full bg-gray-100 px-4 py-2 outline-none rounded-md border border-gray-200;
+    @apply text-[#434343] w-full bg-gray-100 px-4 py-2 outline-hidden rounded-md border border-gray-200;
   }
 
   .button {

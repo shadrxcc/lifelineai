@@ -78,7 +78,7 @@ function Conversation({
           tour1={tour1}
         />
 
-        <div className="flex-grow hide-scrollbar px-4 sm:px-6 lg:px-20 py-3 overflow-y-auto">
+        <div className="grow hide-scrollbar px-4 sm:px-6 lg:px-20 py-3 overflow-y-auto">
           {chatLog.map((message, index) => (
             <div className="flex flex-col my-6 mx-auto gap-y-6" key={index}>
               {message.type === "bot" ? (
